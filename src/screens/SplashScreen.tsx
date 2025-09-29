@@ -7,6 +7,7 @@ import {
   Animated,
   StatusBar,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface SplashScreenProps {
   navigation: any;
@@ -34,12 +35,37 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ navigation }) => {
       }),
     ]).start();
 
-    // Navigate to login screen after 3 seconds
-    const timer = setTimeout(() => {
-      navigation.replace('Login');
-    }, 3000);
+    // Check persisted auth state and navigate accordingly
+    let isMounted = true;
+    (async () => {
+      try {
+        const [storedIsAuth, storedRole, storedToken] = await Promise.all([
+          AsyncStorage.getItem('isAuthenticated'),
+          AsyncStorage.getItem('userRole'),
+          AsyncStorage.getItem('authToken'),
+        ]);
 
-    return () => clearTimeout(timer);
+        const authenticated = storedIsAuth === 'true' || !!storedToken;
+
+        // Small delay to let animation show briefly
+        setTimeout(() => {
+          if (!isMounted) return;
+          if (authenticated && storedRole === 'worker') {
+            navigation.replace('Dashboard');
+          } else if (authenticated && storedRole === 'client') {
+            navigation.replace('ClientHome');
+          } else {
+            navigation.replace('Login');
+          }
+        }, 1200);
+      } catch (e) {
+        navigation.replace('Login');
+      }
+    })();
+
+    return () => {
+      isMounted = false;
+    };
   }, [fadeAnim, scaleAnim, navigation]);
 
   return (

@@ -7,6 +7,10 @@ export const images = {
   customer: require('./images/customer.png'),
   payment: require('./images/payment.png'),
   settings: require('./images/settings.png'),
+  card: require('./images/card.png'),
+  services: require('./images/services.png'),
+  notification: require('./images/notification.png'),
+  profile: require('./images/profile.png'),
 };
 
 // Icons

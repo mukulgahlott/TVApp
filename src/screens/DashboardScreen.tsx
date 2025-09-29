@@ -23,10 +23,6 @@ const DashboardScreen = () => {
             iconSource = images.home;
           } else if (route.name === 'Customers') {
             iconSource = images.customer;
-            
-          } else if (route.name === 'Payments') {
-            iconSource = images.payment;
-            
           } else if (route.name === 'Settings') {
             iconSource = images.settings;
             
@@ -62,7 +58,6 @@ const DashboardScreen = () => {
     >
       <Tab.Screen name="Home" component={OverviewScreen} />
       <Tab.Screen name="Customers" component={CustomersScreen} />
-      <Tab.Screen name="Payments" component={PendingPaymentsScreen} />
       <Tab.Screen name="Settings" component={SettingsScreen} />
     </Tab.Navigator>
   );

@@ -30,7 +30,17 @@ const CustomersScreen: React.FC<CustomersScreenProps> = ({ navigation }) => {
     { name: 'Lucas King', id: '12354', status: 'Done', avatar: 'LK' },
   ];
 
-  const filters = ['All', 'Active', 'Inactive'];
+  const filters = ['All', 'Done', 'Pending'];
+
+  const normalizedSearch = searchText.trim().toLowerCase();
+  const filteredCustomers = customers.filter((customer) => {
+    const matchesFilter = selectedFilter === 'All' || customer.status === selectedFilter;
+    const matchesSearch =
+      normalizedSearch.length === 0 ||
+      customer.name.toLowerCase().includes(normalizedSearch) ||
+      customer.id.toLowerCase().includes(normalizedSearch);
+    return matchesFilter && matchesSearch;
+  });
 
   return (
     <View style={styles.container}>
@@ -82,30 +92,34 @@ const CustomersScreen: React.FC<CustomersScreenProps> = ({ navigation }) => {
 
         {/* Customers List */}
         <View style={styles.customersList}>
-          {customers.map((customer, index) => (
-            <View key={index} style={styles.customerItem}>
-              <View style={styles.customerInfo}>
-                <View style={styles.avatarContainer}>
-                  <Text style={styles.avatarText}>{customer.avatar}</Text>
+          {filteredCustomers.length === 0 ? (
+            <Text style={styles.emptyText}>No customers found</Text>
+          ) : (
+            filteredCustomers.map((customer, index) => (
+              <View key={index} style={styles.customerItem}>
+                <View style={styles.customerInfo}>
+                  <View style={styles.avatarContainer}>
+                    <Text style={styles.avatarText}>{customer.avatar}</Text>
+                  </View>
+                  <View style={styles.customerDetails}>
+                    <Text style={styles.customerName}>{customer.name}</Text>
+                    <Text style={styles.customerId}>ID: {customer.id}</Text>
+                  </View>
                 </View>
-                <View style={styles.customerDetails}>
-                  <Text style={styles.customerName}>{customer.name}</Text>
-                  <Text style={styles.customerId}>ID: {customer.id}</Text>
-                </View>
-              </View>
-              <View style={[
-                styles.statusButton,
-                customer.status === 'Done' ? styles.statusDone : styles.statusPending
-              ]}>
-                <Text style={[
-                  styles.statusText,
-                  customer.status === 'Done' ? styles.statusTextDone : styles.statusTextPending
+                <View style={[
+                  styles.statusButton,
+                  customer.status === 'Done' ? styles.statusDone : styles.statusPending
                 ]}>
-                  {customer.status}
-                </Text>
+                  <Text style={[
+                    styles.statusText,
+                    customer.status === 'Done' ? styles.statusTextDone : styles.statusTextPending
+                  ]}>
+                    {customer.status}
+                  </Text>
+                </View>
               </View>
-            </View>
-          ))}
+            ))
+          )}
         </View>
       </ScrollView>
     </View>
@@ -190,6 +204,11 @@ const styles = StyleSheet.create({
   },
   customersList: {
     gap: 12,
+  },
+  emptyText: {
+    textAlign: 'center',
+    color: '#6c757d',
+    paddingVertical: 24,
   },
   customerItem: {
     flexDirection: 'row',

@@ -6,7 +6,9 @@ import {
   ScrollView,
   TouchableOpacity,
   StatusBar,
+  Image,
 } from 'react-native';
+import { images } from '../assets';
 
 interface OverviewScreenProps {
   navigation: any;
@@ -41,7 +43,7 @@ const OverviewScreen: React.FC<OverviewScreenProps> = ({ navigation }) => {
           style={styles.notificationButton}
           onPress={() => navigation.navigate('Notifications')}
         >
-          <Text style={styles.notificationIcon}>🔔</Text>
+          <Image source={images.notification} style={styles.notificationIconImage} />
         </TouchableOpacity>
       </View>
 
@@ -51,13 +53,18 @@ const OverviewScreen: React.FC<OverviewScreenProps> = ({ navigation }) => {
           {metrics.map((metric, index) => {
             const changeColor = metric.isPositive ? '#28a745' : '#dc3545';
             return (
-              <View key={index} style={styles.metricCard}>
+              <TouchableOpacity
+                key={index}
+                style={styles.metricCard}
+                onPress={() => navigation.navigate('MetricDetails', { metric })}
+                activeOpacity={0.8}
+              >
                 <Text style={styles.metricTitle}>{metric.title}</Text>
                 <Text style={styles.metricValue}>{metric.value}</Text>
                 <Text style={[styles.metricChange, { color: changeColor }]}>
                   {metric.change}
                 </Text>
-              </View>
+              </TouchableOpacity>
             );
           })}
         </View>
@@ -67,7 +74,12 @@ const OverviewScreen: React.FC<OverviewScreenProps> = ({ navigation }) => {
           <Text style={styles.sectionTitle}>Upcoming Recharges</Text>
           <View style={styles.rechargesList}>
             {upcomingRecharges.map((recharge, index) => (
-              <View key={index} style={styles.rechargeItem}>
+              <TouchableOpacity
+                key={index}
+                style={styles.rechargeItem}
+                onPress={() => navigation.navigate('RechargeDetails', { recharge })}
+                activeOpacity={0.8}
+              >
                 <View style={styles.avatarContainer}>
                   <Text style={styles.avatarText}>{recharge.avatar}</Text>
                 </View>
@@ -75,7 +87,7 @@ const OverviewScreen: React.FC<OverviewScreenProps> = ({ navigation }) => {
                   <Text style={styles.rechargeName}>{recharge.name}</Text>
                   <Text style={styles.rechargeDue}>Due in {recharge.days} days</Text>
                 </View>
-              </View>
+              </TouchableOpacity>
             ))}
           </View>
         </View>
@@ -115,6 +127,12 @@ const styles = StyleSheet.create({
   },
   notificationIcon: {
     fontSize: 18,
+  },
+  notificationIconImage: {
+    width: 18,
+    height: 18,
+    tintColor: '#212529',
+    resizeMode: 'contain',
   },
   content: {
     flex: 1,

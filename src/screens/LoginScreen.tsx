@@ -37,9 +37,18 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
     setIsLoading(true);
     
     // Simulate API call
-    setTimeout(() => {
+    setTimeout(async () => {
       setIsLoading(false);
-      // Set user role and authentication status
+      // Set user role and authentication status (persisted via context)
+      // Ensure stale persisted flags are cleared before setting
+      try {
+        const AsyncStorage = (await import('@react-native-async-storage/async-storage')).default;
+        await Promise.all([
+          AsyncStorage.removeItem('userRole'),
+          AsyncStorage.removeItem('notificationEnabled'),
+          AsyncStorage.setItem('isAuthenticated', 'false'),
+        ]);
+      } catch {}
       setUserRole(selectedRole);
       setIsAuthenticated(true);
       

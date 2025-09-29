@@ -22,6 +22,11 @@ import AddCustomerScreen from './src/screens/AddCustomerScreen';
 import ClientHomeScreen from './src/screens/ClientHomeScreen';
 import ClientSettingsScreen from './src/screens/ClientSettingsScreen';
 import ManualRechargeScreen from './src/screens/ManualRechargeScreen';
+import PaymentHistoryScreen from './src/screens/PaymentHistoryScreen';
+import ProfileUpdateScreen from './src/screens/ProfileUpdateScreen';
+import MetricDetailsScreen from './src/screens/MetricDetailsScreen';
+import RechargeDetailsScreen from './src/screens/RechargeDetailsScreen';
+import CategoryDetailsScreen from './src/screens/CategoryDetailsScreen';
 
 // Import context
 import { UserProvider } from './src/context/UserContext';
@@ -53,6 +58,11 @@ function App() {
           <Stack.Screen name="ClientHome" component={ClientHomeScreen} />
           <Stack.Screen name="ClientSettings" component={ClientSettingsScreen} />
           <Stack.Screen name="ManualRecharge" component={ManualRechargeScreen} />
+          <Stack.Screen name="PaymentHistory" component={PaymentHistoryScreen} />
+          <Stack.Screen name="ProfileUpdate" component={ProfileUpdateScreen} />
+          <Stack.Screen name="MetricDetails" component={MetricDetailsScreen} />
+          <Stack.Screen name="RechargeDetails" component={RechargeDetailsScreen} />
+          <Stack.Screen name="CategoryDetails" component={CategoryDetailsScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     </UserProvider>

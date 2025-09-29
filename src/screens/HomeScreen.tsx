@@ -5,7 +5,9 @@ import {
   StyleSheet,
   StatusBar,
   TouchableOpacity,
+  Image,
 } from 'react-native';
+import { images } from '../assets';
 
 interface HomeScreenProps {
   navigation: any;
@@ -27,31 +29,31 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
           style={styles.notificationButton}
           onPress={() => navigation.navigate('Notifications')}
         >
-          <Text style={styles.notificationIcon}>🔔</Text>
+          <Image source={images.notification} style={styles.notificationIconImage} />
         </TouchableOpacity>
       </View>
 
       <View style={styles.content}>
-        <View style={styles.card}>
+        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('CategoryDetails', { category: 'Movies' })}>
           <Text style={styles.cardTitle}>🎬 Movies</Text>
           <Text style={styles.cardDescription}>
             Discover the latest movies and TV shows
           </Text>
-        </View>
+        </TouchableOpacity>
 
-        <View style={styles.card}>
+        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('CategoryDetails', { category: 'Live TV' })}>
           <Text style={styles.cardTitle}>📺 Live TV</Text>
           <Text style={styles.cardDescription}>
             Watch your favorite channels live
           </Text>
-        </View>
+        </TouchableOpacity>
 
-        <View style={styles.card}>
+        <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('CategoryDetails', { category: 'Music' })}>
           <Text style={styles.cardTitle}>🎵 Music</Text>
           <Text style={styles.cardDescription}>
             Listen to your favorite music
           </Text>
-        </View>
+        </TouchableOpacity>
       </View>
 
       <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
@@ -134,6 +136,12 @@ const styles = StyleSheet.create({
   notificationIcon: {
     fontSize: 24,
     color: '#007bff',
+  },
+  notificationIconImage: {
+    width: 24,
+    height: 24,
+    tintColor: '#007bff',
+    resizeMode: 'contain',
   },
 });
 

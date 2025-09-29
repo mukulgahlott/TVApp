@@ -6,20 +6,20 @@ import {
   ScrollView,
   TouchableOpacity,
   StatusBar,
+  Image,
 } from 'react-native';
+import { useUser } from '../context/UserContext';
+import { images } from '../assets';
 
 interface SettingsScreenProps {
   navigation: any;
 }
 
 const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
+  const { logout } = useUser();
   const settingsOptions = [
-    { title: 'Profile Settings', icon: '👤', onPress: () => {} },
-    { title: 'Notifications', icon: '🔔', onPress: () => navigation.navigate('Notifications') },
-    { title: 'Privacy & Security', icon: '🔒', onPress: () => {} },
-    { title: 'Payment Methods', icon: '💳', onPress: () => {} },
-    { title: 'Help & Support', icon: '❓', onPress: () => {} },
-    { title: 'About App', icon: 'ℹ️', onPress: () => {} },
+    { title: 'Profile Settings', image: images.profile, onPress: () => navigation.navigate('ProfileUpdate') },
+    { title: 'Notifications', image: images.notification, onPress: () => navigation.navigate('Notifications') },
   ];
 
   return (
@@ -41,7 +41,9 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
               onPress={option.onPress}
             >
               <View style={styles.settingsInfo}>
-                <Text style={styles.settingsIcon}>{option.icon}</Text>
+                {option.image ? (
+                  <Image source={option.image} style={styles.settingsIconImage} />
+                ) : null}
                 <Text style={styles.settingsTitle}>{option.title}</Text>
               </View>
               <Text style={styles.arrowIcon}>›</Text>
@@ -52,7 +54,10 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
         {/* Logout Button */}
         <TouchableOpacity
           style={styles.logoutButton}
-          onPress={() => navigation.replace('Login')}
+          onPress={async () => {
+            await logout();
+            navigation.replace('Login');
+          }}
         >
           <Text style={styles.logoutButtonText}>Logout</Text>
         </TouchableOpacity>
@@ -117,6 +122,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#212529',
     fontWeight: '500',
+  },
+  settingsIconImage: {
+    width: 20,
+    height: 20,
+    tintColor: '#6c757d',
+    marginRight: 16,
+    resizeMode: 'contain',
   },
   arrowIcon: {
     fontSize: 18,

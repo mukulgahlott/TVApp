@@ -7,16 +7,18 @@ import {
   StatusBar,
   Switch,
   Alert,
+  Image,
 } from 'react-native';
 import { useUser } from '../context/UserContext';
+import ClientBottomNav from '../components/ClientBottomNav';
+import { images } from '../assets';
 
 interface ClientSettingsScreenProps {
   navigation: any;
 }
 
 const ClientSettingsScreen: React.FC<ClientSettingsScreenProps> = ({ navigation }) => {
-  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
-  const { logout } = useUser();
+  const { logout, notificationsEnabled, setNotificationsEnabled } = useUser();
 
   const handleLogout = () => {
     Alert.alert(
@@ -30,13 +32,9 @@ const ClientSettingsScreen: React.FC<ClientSettingsScreenProps> = ({ navigation 
         {
           text: 'Logout',
           style: 'destructive',
-          onPress: () => {
-            // Clear user context and navigate back to login screen
-            logout();
-            navigation.reset({
-              index: 0,
-              routes: [{ name: 'Login' }],
-            });
+          onPress: async () => {
+            await logout();
+            navigation.replace('Login');
           },
         },
       ]
@@ -49,12 +47,7 @@ const ClientSettingsScreen: React.FC<ClientSettingsScreenProps> = ({ navigation 
       
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity 
-          style={styles.backButton}
-          onPress={() => navigation.goBack()}
-        >
-          <Text style={styles.backIcon}>←</Text>
-        </TouchableOpacity>
+        <View style={styles.placeholder} />
         <Text style={styles.headerTitle}>Settings</Text>
         <View style={styles.placeholder} />
       </View>
@@ -64,7 +57,7 @@ const ClientSettingsScreen: React.FC<ClientSettingsScreenProps> = ({ navigation 
         {/* Notifications */}
         <TouchableOpacity style={styles.settingItem}>
           <View style={styles.settingLeft}>
-            <Text style={styles.settingIcon}>🔔</Text>
+            <Image source={images.notification} style={styles.settingIconImage} />
             <Text style={styles.settingText}>Notifications</Text>
           </View>
           <Switch
@@ -75,25 +68,26 @@ const ClientSettingsScreen: React.FC<ClientSettingsScreenProps> = ({ navigation 
           />
         </TouchableOpacity>
 
-        {/* Change Language */}
-        <TouchableOpacity style={styles.settingItem}>
-          <View style={styles.settingLeft}>
-            <Text style={styles.settingIcon}>🌍</Text>
-            <Text style={styles.settingText}>Change Language</Text>
-          </View>
-          <View style={styles.settingRight}>
-            <Text style={styles.settingValue}>English</Text>
-          </View>
-        </TouchableOpacity>
-
         {/* Contact Us */}
-        <TouchableOpacity style={styles.settingItem}>
+        <View style={styles.settingItem}>
           <View style={styles.settingLeft}>
             <Text style={styles.settingIcon}>❓</Text>
             <Text style={styles.settingText}>Contact Us</Text>
           </View>
-          <Text style={styles.chevronIcon}>›</Text>
-        </TouchableOpacity>
+          <View style={styles.settingRight}>
+            <Text style={styles.settingValue}>Admin Name: Demo</Text>
+          </View>
+        </View>
+
+        <View style={styles.settingItem}>
+          <View style={styles.settingLeft}>
+            <Text style={styles.settingIcon}>📞</Text>
+            <Text style={styles.settingText}>Mobile</Text>
+          </View>
+          <View style={styles.settingRight}>
+            <Text style={styles.settingValue}>+91 98765 43210</Text>
+          </View>
+        </View>
       </View>
 
       {/* Logout Button */}
@@ -102,6 +96,7 @@ const ClientSettingsScreen: React.FC<ClientSettingsScreenProps> = ({ navigation 
           <Text style={styles.logoutText}>Logout</Text>
         </TouchableOpacity>
       </View>
+      <ClientBottomNav navigation={navigation} active="settings" />
     </View>
   );
 };
@@ -155,6 +150,13 @@ const styles = StyleSheet.create({
   settingIcon: {
     fontSize: 20,
     marginRight: 16,
+  },
+  settingIconImage: {
+    width: 20,
+    height: 20,
+    tintColor: '#6c757d',
+    marginRight: 16,
+    resizeMode: 'contain',
   },
   settingText: {
     fontSize: 16,
